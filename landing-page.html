@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Telegram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #0088cc;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            font-size: 2em;
+        }
+        p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #25D366; /* warna hijau Telegram */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .cta-button:hover {
+            background-color: #128C7E;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Undangan Telegram</h1>
+        <p>Bergabung dengan komunitas kami di Telegram!</p>
+    </header>
+
+    <div class="container">
+        <h2>Selamat Datang!</h2>
+        <p>Untuk bergabung dengan grup Telegram kami, klik tombol di bawah ini.</p>
+        <!-- Link undangan Telegram kamu -->
+        <a href="https://t.me/+Bt1W2eFaXghhOWI1" class="cta-button" target="_blank">Bergabung dengan Telegram</a>
+    </div>
+
+    <script>
+        // Ganti dengan API Key kamu dari ipstack
+        const API_KEY = 'YOUR_API_KEY'; 
+        const allowedCountries = ['US', 'DE', 'IT', 'MX', 'CA', 'AU', 'AT', 'NO']; // Negara yang diizinkan
+
+        // Cek negara pengunjung menggunakan ipstack API
+        fetch(`http://api.ipstack.com/check?access_key=${API_KEY}`)
+            .then(response => response.json())
+            .then(data => {
+                const countryCode = data.country_code;
+                if (!allowedCountries.includes(countryCode)) {
+                    alert('Akses hanya tersedia untuk pengguna dari negara yang diizinkan.');
+                    window.location.href = 'https://www.google.com'; // Redirect ke halaman lain jika negara tidak diizinkan
+                }
+            })
+            .catch(err => console.error('Error:', err));
+
+        // Deteksi pengguna VPN dengan IPQualityScore API
+        const API_KEY_VPN = 'YOUR_API_KEY_VPN'; // Ganti dengan API key dari IPQualityScore
+
+        fetch(`https://ipqualityscore.com/api/json/ip/${API_KEY_VPN}/${window.location.hostname}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.vpn) {
+                    alert('Penggunaan VPN terdeteksi. Akses dibatasi.');
+                    window.location.href = 'https://www.google.com'; // Redirect ke halaman lain jika VPN terdeteksi
+                }
+            })
+            .catch(err => console.error('Error:', err));
+    </script>
+</body>
+</html>
